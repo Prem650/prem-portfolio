@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   Premchand Mahanta — Portfolio Design System
+   Aesthetic: Premium dark, electric cyan/violet glow, editorial
+   All colors HSL. No ad-hoc colors in components.
+   ========================================================= */
+
+@layer base {
+  :root {
+    /* Light theme — editorial off-white */
+    --background: 40 30% 97%;
+    --foreground: 230 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 10%;
+
+    --primary: 190 95% 45%;
+    --primary-foreground: 230 30% 8%;
+
+    --secondary: 230 15% 92%;
+    --secondary-foreground: 230 25% 15%;
+
+    --muted: 230 15% 94%;
+    --muted-foreground: 230 10% 40%;
+
+    --accent: 270 85% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 15% 88%;
+    --input: 230 15% 88%;
+    --ring: 190 95% 45%;
+
+    --radius: 1rem;
+
+    /* Brand-specific tokens */
+    --glow: 190 95% 55%;
+    --glow-2: 270 90% 65%;
+    --surface: 230 20% 98%;
+    --surface-elevated: 0 0% 100%;
+    --hairline: 230 15% 85%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(190 95% 45%) 0%, hsl(270 85% 60%) 100%);
+    --gradient-glow: radial-gradient(circle at 50% 0%, hsl(190 95% 55% / 0.25), transparent 60%);
+    --gradient-text: linear-gradient(135deg, hsl(190 95% 50%), hsl(270 85% 65%) 60%, hsl(320 85% 65%));
+    --gradient-card: linear-gradient(160deg, hsl(0 0% 100% / 0.8), hsl(230 20% 96% / 0.4));
+
+    --shadow-soft: 0 4px 20px -4px hsl(230 25% 10% / 0.08);
+    --shadow-glow: 0 0 40px -10px hsl(190 95% 55% / 0.5);
+    --shadow-elevated: 0 20px 60px -20px hsl(230 25% 10% / 0.2);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 230 30% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 25% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 30% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 190 95% 55%;
+    --primary-foreground: 230 30% 5%;
+
+    --secondary: 230 20% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 20% 12%;
+    --muted-foreground: 230 10% 65%;
+
+    --accent: 270 90% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 20% 15%;
+    --input: 230 20% 14%;
+    --ring: 190 95% 55%;
+
+    --glow: 190 95% 60%;
+    --glow-2: 270 90% 70%;
+    --surface: 230 25% 7%;
+    --surface-elevated: 230 25% 10%;
+    --hairline: 230 20% 18%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(190 95% 55%) 0%, hsl(270 90% 65%) 100%);
+    --gradient-glow: radial-gradient(circle at 50% 0%, hsl(190 95% 55% / 0.35), transparent 60%);
+    --gradient-text: linear-gradient(135deg, hsl(190 95% 65%), hsl(270 90% 75%) 55%, hsl(320 90% 75%));
+    --gradient-card: linear-gradient(160deg, hsl(230 25% 10% / 0.7), hsl(230 30% 6% / 0.4));
+
+    --shadow-soft: 0 4px 24px -6px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 60px -15px hsl(190 95% 60% / 0.55);
+    --shadow-elevated: 0 30px 80px -30px hsl(0 0% 0% / 0.7);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / 0.6); }
+}
+
+@layer components {
+  .text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid hsl(var(--hairline));
+  }
+
+  .glow-ring {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .section-pad {
+    @apply py-24 md:py-32;
+  }
+
+  .container-tight {
+    @apply mx-auto w-full max-w-6xl px-6;
+  }
+
+  .hairline {
+    @apply border-t;
+    border-color: hsl(var(--hairline));
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(var(--foreground) / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--foreground) / 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
